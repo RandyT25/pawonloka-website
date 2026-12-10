@@ -11,7 +11,7 @@ export default function Page() {
       sections={[
         ['Harga dan ketersediaan', 'Harga dan menu di situs ini dapat berubah sewaktu-waktu. Harga yang berlaku adalah harga saat pesanan dikonfirmasi.'],
         ['Pemesanan', 'Pesanan lewat WhatsApp berlaku setelah kami membalas dan mengonfirmasinya.'],
-        ['Foto', 'Sebagian foto bersifat ilustrasi. Tampilan hidangan yang disajikan dapat berbeda.'],
+        ['Foto', 'Tampilan hidangan yang disajikan dapat berbeda dari foto.'],
         ['Pertanyaan', `Hubungi kami di ${RESTAURANT.phone}.`],
       ]}
     />

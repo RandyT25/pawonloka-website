@@ -14,13 +14,31 @@ type DisplayImage = {
   tall: boolean
 }
 
-// Stock illustrations, shown only until real photos are uploaded in the admin panel
-const FALLBACK: DisplayImage[] = [
-  { id: 1, src: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=800&h=600&fit=crop', label: 'Ayam panggang', caption: 'Foto ilustrasi', tall: true },
-  { id: 2, src: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&h=600&fit=crop', label: 'Nasi goreng', caption: 'Foto ilustrasi', tall: false },
-  { id: 3, src: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&h=600&fit=crop', label: 'Sate panggang', caption: 'Foto ilustrasi', tall: false },
-  { id: 4, src: 'https://images.unsplash.com/photo-1562967914-608f82629710?w=800&h=600&fit=crop', label: 'Ayam goreng renyah', caption: 'Foto ilustrasi', tall: true },
+const PHOTOS: [file: string, label: string, tall?: boolean][] = [
+  ['ayam-kremes', 'Ayam Kremes'],
+  ['siomay-mentai', 'Siomay Ayam Mentai', true],
+  ['sate-kambing', 'Sate Kambing'],
+  ['sop-iga-kambing', 'Sop Iga Kambing'],
+  ['ayam-taliwang', 'Ayam Bakar Taliwang'],
+  ['wedang-uwuh', 'Wedang Uwuh'],
+  ['sate-ayam', 'Sate Ayam'],
+  ['ronde', 'Ronde'],
+  ['tongseng-kambing', 'Tongseng Kambing'],
+  ['lemon-tea', 'Lemon Tea'],
+  ['mac-and-cheese', 'Mac & Cheese'],
+  ['milo-dinosaur', 'Milo Dinosaur'],
+  ['kentang-goreng', 'Kentang Goreng Homemade'],
+  ['latte', 'Latte'],
 ]
+
+// PawonLoka's own photos. Anything uploaded in the admin panel is shown first.
+const OWN_PHOTOS: DisplayImage[] = PHOTOS.map(([file, label, tall], i) => ({
+  id: -(i + 1),
+  src: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/photos/${file}.jpg`,
+  label,
+  caption: '',
+  tall: tall ?? false,
+}))
 
 function toDisplay(img: GalleryImage, index: number): DisplayImage {
   return {
@@ -33,7 +51,7 @@ function toDisplay(img: GalleryImage, index: number): DisplayImage {
 }
 
 export default function GaleriPage() {
-  const [images, setImages] = useState<DisplayImage[]>(FALLBACK)
+  const [images, setImages] = useState<DisplayImage[]>(OWN_PHOTOS)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
   const supabase = useRef(createClient()).current
 
@@ -43,9 +61,9 @@ export default function GaleriPage() {
         .from('gallery_images')
         .select('*')
         .order('display_order')
-      if (data && data.length > 0) {
-        setImages((data as GalleryImage[]).map(toDisplay))
-      }
+      // Skip the stock placeholders that were seeded into the database
+      const uploads = ((data ?? []) as GalleryImage[]).filter((img) => !img.url.includes('unsplash.com'))
+      setImages([...uploads.map(toDisplay), ...OWN_PHOTOS])
     }
     load()
   }, [supabase])

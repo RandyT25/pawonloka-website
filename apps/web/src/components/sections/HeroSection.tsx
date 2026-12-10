@@ -8,8 +8,7 @@ import { useBusinessHours } from '@/hooks/useBusinessHours'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { cn } from '@/lib/utils'
 
-// Stock stand-in. Replace with a real PawonLoka photo and remove the caption below.
-const HERO_PHOTO = 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900&h=1100&fit=crop'
+const HERO_PHOTO = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/photos/hero.jpg`
 
 const DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']
 
@@ -67,10 +66,9 @@ export function HeroSection() {
           </a>
         </div>
         <figure className="w-full max-w-md mx-auto lg:max-w-lg">
-          <div className="gable relative aspect-[4/5] bg-warm-200">
-            <Image src={HERO_PHOTO} alt="Sate dan daging panggang di atas meja" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+          <div className="gable relative aspect-square bg-warm-200">
+            <Image src={HERO_PHOTO} alt="Ayam kremes dengan nasi, sambal dan lalapan PawonLoka" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           </div>
-          <figcaption className="mt-2 text-sm text-warm-500 text-right">Foto ilustrasi</figcaption>
         </figure>
       </div>
     </section>
