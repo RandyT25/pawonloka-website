@@ -12,6 +12,7 @@ import {
   Clock,
   BarChart3,
   LogOut,
+  MessageSquare,
   ChevronRight,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -22,6 +23,7 @@ const NAV_ITEMS = [
     group: 'Utama',
     items: [
       { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+      { href: '/pesan', label: 'Pesan', icon: MessageSquare },
       { href: '/analytics', label: 'Analitik', icon: BarChart3 },
     ],
   },
