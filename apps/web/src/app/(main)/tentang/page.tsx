@@ -32,7 +32,6 @@ export default function TentangPage() {
       {/* Page Header */}
       <div className="pt-32 pb-16 bg-warm-50">
         <div className="container-wide">
-          <p className="section-label mb-4">Tentang PawonLoka</p>
           <h1 className="font-display font-bold text-display-xl text-warm-900 text-balance max-w-2xl">
             Dapur Hangat yang<br />
             <span className="text-primary">Menyatukan Hati</span>
@@ -143,7 +142,6 @@ export default function TentangPage() {
       <section className="section-padding bg-white" aria-labelledby="values-heading">
         <div className="container-wide">
           <SectionHeader
-            label="Nilai Kami"
             title="Apa yang Kami Pegang Teguh"
             subtitle="Nilai-nilai ini bukan sekadar kata-kata. Mereka adalah panduan kami dalam setiap keputusan, setiap hidangan, dan setiap interaksi."
             className="mb-12"
@@ -169,7 +167,6 @@ export default function TentangPage() {
       <section className="section-padding bg-warm-50" aria-labelledby="timeline-heading">
         <div className="container-narrow">
           <SectionHeader
-            label="Perjalanan Kami"
             title="Langkah Pertama Kami"
             className="mb-12"
           />

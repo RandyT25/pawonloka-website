@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 36 50% 99%;
-    --foreground: 30 43% 10%;
+    --background: 42 56% 96%;
+    --foreground: 26 68% 10%;
     --card: 0 0% 100%;
     --card-foreground: 30 43% 10%;
     --popover: 0 0% 100%;
     --popover-foreground: 30 43% 10%;
-    --primary: 23 63% 47%;
+    --primary: 18 71% 38%;
     --primary-foreground: 36 50% 97%;
     --secondary: 36 45% 90%;
     --secondary-foreground: 30 43% 25%;
     --muted: 36 30% 94%;
-    --muted-foreground: 30 20% 48%;
+    --muted-foreground: 31 26% 38%;
     --accent: 38 65% 56%;
     --accent-foreground: 30 43% 10%;
     --destructive: 4 67% 47%;
     --destructive-foreground: 36 50% 97%;
     --border: 36 30% 88%;
     --input: 36 30% 88%;
-    --ring: 23 63% 47%;
+    --ring: 18 71% 38%;
     --radius: 0.625rem;
   }
 
@@ -82,7 +82,7 @@
   }
 
   .section-label {
-    @apply text-sm font-semibold tracking-[0.15em] uppercase text-primary;
+    @apply font-semibold text-primary;
   }
 
   /* Card styles */
@@ -124,6 +124,25 @@
   /* Price display */
   .price-tag {
     @apply text-primary font-display font-semibold;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-md font-bold transition-colors cursor-pointer;
+  }
+  .btn-primary { @apply bg-primary text-white hover:bg-primary-600; }
+  .btn-outline { @apply border-2 border-warm-800 text-warm-800 hover:bg-warm-800 hover:text-warm-50; }
+
+  /* Signature shape: the thatched roofline from the logo */
+  .gable { clip-path: polygon(50% 0, 100% 16%, 100% 100%, 0 100%, 0 16%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

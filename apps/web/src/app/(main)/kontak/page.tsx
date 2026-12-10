@@ -1,20 +1,39 @@
 'use client'
 
 import { useState } from 'react'
-import type { Metadata } from 'next'
 import { MapPin, Phone, Clock, Instagram, Send, CheckCircle } from 'lucide-react'
-import { BUSINESS_HOURS, RESTAURANT, SITE_URL, WHATSAPP_ORDER_URL } from '@/lib/constants'
+import { RESTAURANT, SITE_URL, WHATSAPP_ORDER_URL } from '@/lib/constants'
+import { useBusinessHours } from '@/hooks/useBusinessHours'
+import { MapEmbed } from '@/components/ui/MapEmbed'
+import { createClient } from '@/lib/supabase/client'
 import { cn } from '@/lib/utils'
 
 export default function KontakPage() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' })
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  const [status, setStatus] = useState<'idle' | 'invalid' | 'submitting' | 'success' | 'error'>('idle')
+
+  const hours = useBusinessHours()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!form.name.trim() || !form.message.trim()) {
+      setStatus('invalid')
+      return
+    }
     setStatus('submitting')
-    // TODO: Connect to Supabase contact_submissions table
-    await new Promise((resolve) => setTimeout(resolve, 1200))
+    const { error } = await createClient()
+      .from('contact_submissions')
+      .insert({
+        name: form.name.trim(),
+        email: form.email.trim() || null,
+        phone: form.phone.trim() || null,
+        subject: form.subject || null,
+        message: form.message.trim(),
+      })
+    if (error) {
+      setStatus('error')
+      return
+    }
     setStatus('success')
     setForm({ name: '', email: '', phone: '', subject: '', message: '' })
   }
@@ -44,7 +63,7 @@ export default function KontakPage() {
                 href={WHATSAPP_ORDER_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start gap-4 bg-[#25D366] text-white rounded-2xl p-6 cursor-pointer hover:brightness-105 transition-all group"
+                className="flex items-start gap-4 bg-[#0F7A3D] text-white rounded-2xl p-6 cursor-pointer hover:brightness-105 transition-all group"
               >
                 <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center shrink-0">
                   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -54,7 +73,7 @@ export default function KontakPage() {
                 <div>
                   <p className="font-bold text-lg">WhatsApp</p>
                   <p className="text-white/80 text-sm mt-0.5">{RESTAURANT.phone}</p>
-                  <p className="text-white/60 text-xs mt-1">Respons tercepat &lt; 15 menit</p>
+                  <p className="text-white/90 text-xs mt-1">Respons tercepat &lt; 15 menit</p>
                 </div>
               </a>
 
@@ -101,13 +120,13 @@ export default function KontakPage() {
                   <p className="font-semibold text-warm-800">Jam Buka</p>
                 </div>
                 <ul className="space-y-2">
-                  {BUSINESS_HOURS.map(({ day, open, close, isOpen }) => (
+                  {hours.map(({ day, open, close, isOpen }) => (
                     <li key={day} className="flex items-center justify-between text-sm">
                       <span className="text-warm-600">{day}</span>
                       {isOpen ? (
                         <span className="text-warm-800 font-medium tabular-nums">{open} – {close}</span>
                       ) : (
-                        <span className="text-warm-400 italic">Tutup</span>
+                        <span className="text-warm-500 italic">Tutup</span>
                       )}
                     </li>
                   ))}
@@ -251,6 +270,14 @@ export default function KontakPage() {
                         />
                       </div>
 
+                      {(status === 'invalid' || status === 'error') && (
+                        <p role="alert" className="text-sm font-medium text-destructive">
+                          {status === 'invalid'
+                            ? 'Isi nama dan pesan terlebih dahulu.'
+                            : 'Pesan gagal terkirim. Coba lagi, atau hubungi kami lewat WhatsApp.'}
+                        </p>
+                      )}
+
                       <button
                         type="submit"
                         disabled={status === 'submitting'}
@@ -280,16 +307,7 @@ export default function KontakPage() {
 
               {/* Map */}
               <div className="mt-6 rounded-2xl overflow-hidden border border-warm-200 h-64">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.890245714456!2d107.0!3d-6.53!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sPawonLoka!5e0!3m2!1sid!2sid!4v1234567890"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Lokasi PawonLoka di Google Maps"
-                />
+                <MapEmbed className="w-full h-full" />
               </div>
             </div>
           </div>

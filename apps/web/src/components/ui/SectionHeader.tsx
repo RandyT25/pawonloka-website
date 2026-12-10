@@ -10,7 +10,6 @@ interface SectionHeaderProps {
 }
 
 export function SectionHeader({
-  label,
   title,
   subtitle,
   align = 'center',
@@ -19,9 +18,6 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <div className={cn('max-w-2xl', align === 'center' && 'mx-auto text-center', className)}>
-      {label && (
-        <p className="section-label mb-3">{label}</p>
-      )}
       <h2 className={cn('font-display font-bold text-display-md text-warm-900 text-balance', titleClassName)}>
         {title}
       </h2>
@@ -30,7 +26,6 @@ export function SectionHeader({
           {subtitle}
         </p>
       )}
-      <div className={cn('mt-5 w-12 h-1 bg-primary rounded-full', align === 'center' && 'mx-auto')} aria-hidden="true" />
     </div>
   )
 }

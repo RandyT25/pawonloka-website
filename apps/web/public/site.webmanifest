@@ -4,8 +4,8 @@
   "description": "Warung Hangat untuk Keluarga dan Sahabat",
   "start_url": "/pawonloka-website/",
   "display": "standalone",
-  "background_color": "#FDFAF7",
-  "theme_color": "#C4602B",
+  "background_color": "#FBF8F1",
+  "theme_color": "#A8471C",
   "icons": [
     {
       "src": "/pawonloka-website/favicon.png",

@@ -39,6 +39,8 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_POS_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_POS_SUPABASE_URL }}
+          NEXT_PUBLIC_POS_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_POS_SUPABASE_ANON_KEY }}
           NEXT_PUBLIC_SITE_URL: https://randyt25.github.io/pawonloka-website
 
       - name: Upload Pages artifact
