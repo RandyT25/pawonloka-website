@@ -30,8 +30,8 @@ const restaurantSchema = {
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: -6.53,
-    longitude: 107.0,
+    latitude: -6.4917632,
+    longitude: 107.0342139,
   },
   openingHoursSpecification: BUSINESS_HOURS.map((h, i) => ({
     '@type': 'OpeningHoursSpecification',

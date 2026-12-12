@@ -8,7 +8,7 @@ import { useBusinessHours } from '@/hooks/useBusinessHours'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { cn } from '@/lib/utils'
 
-const HERO_PHOTO = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/photos/hero.jpg`
+const HERO_PHOTO = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/photos/ayam-taliwang.jpg`
 
 const DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']
 
@@ -26,7 +26,7 @@ export function HeroSection() {
         text: !today?.isOpen
           ? 'Hari ini tutup'
           : open
-            ? `Buka sekarang, sampai ${today.close}`
+            ? `Buka sekarang, sampai ${today.close === '00:00' ? 'tengah malam' : today.close}`
             : `Sedang tutup. Jam hari ini ${today.open} – ${today.close}`,
       })
     }
@@ -61,13 +61,13 @@ export function HeroSection() {
             </a>
             <Link href="/menu" className="btn btn-outline">Lihat menu</Link>
           </div>
-          <a href={RESTAURANT.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-5 py-2 text-warm-600 underline underline-offset-4 hover:text-primary">
+          <a href={RESTAURANT.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-5 py-2.5 text-warm-600 underline underline-offset-4 hover:text-primary">
             {RESTAURANT.address.street}, Jonggol
           </a>
         </div>
-        <figure className="w-full max-w-md mx-auto lg:max-w-lg">
-          <div className="gable relative aspect-square bg-warm-200">
-            <Image src={HERO_PHOTO} alt="Ayam kremes dengan nasi, sambal dan lalapan PawonLoka" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+        <figure className="order-first lg:order-none w-full max-w-md mx-auto lg:max-w-lg">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-warm-200 shadow-warm-xl">
+            <Image src={HERO_PHOTO} alt="Ayam bakar Taliwang dengan nasi, sambal dan lalapan PawonLoka" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           </div>
         </figure>
       </div>

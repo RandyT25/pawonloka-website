@@ -13,6 +13,7 @@ export function VisitUsSection() {
           <div className="flex flex-wrap gap-3">
             <a href={RESTAURANT.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Petunjuk arah</a>
             <a href={WHATSAPP_ORDER_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline">Chat WhatsApp</a>
+            <a href={RESTAURANT.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline">Ulasan di Google</a>
           </div>
         </div>
         <MapEmbed className="w-full min-h-80 h-full rounded-md" />

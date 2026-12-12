@@ -14,7 +14,7 @@ export function AboutPreviewSection() {
             dan tetangga di Citra Indah City punya meja yang selalu hangat.
           </p>
           <p className="mb-6">Masakannya terinspirasi dari rasa nusantara, dengan harga yang ramah.</p>
-          <Link href="/tentang" className="font-bold text-primary underline underline-offset-4">Baca cerita kami</Link>
+          <Link href="/tentang" className="inline-block py-2.5 font-bold text-primary underline underline-offset-4">Baca cerita kami</Link>
         </div>
       </div>
     </section>

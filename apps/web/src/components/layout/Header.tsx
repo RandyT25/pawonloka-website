@@ -47,13 +47,13 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={WHATSAPP_ORDER_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary hidden md:inline-flex">
+          <a href={WHATSAPP_ORDER_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary px-4 md:px-6">
             <WhatsAppIcon />
             Pesan
           </a>
           <button
             onClick={() => menu.current?.showModal()}
-            className="lg:hidden flex items-center justify-center w-12 h-12 text-warm-800 cursor-pointer"
+            className="lg:hidden flex items-center justify-center w-12 h-12 rounded-md text-warm-800 cursor-pointer active:bg-warm-100"
             aria-label="Buka menu"
           >
             <Menu className="w-6 h-6" />
@@ -65,7 +65,7 @@ export function Header() {
         ref={menu}
         aria-label="Menu navigasi"
         onClick={(e) => e.target === e.currentTarget && close()}
-        className="m-0 ml-auto h-dvh max-h-none w-full max-w-xs bg-warm-50 p-0 backdrop:bg-warm-900/60"
+        className="drawer m-0 ml-auto h-dvh max-h-none w-full max-w-xs bg-warm-50 p-0 backdrop:bg-warm-900/60"
       >
         <div className="flex flex-col h-full p-5">
           <button onClick={close} className="self-end flex items-center justify-center w-12 h-12 text-warm-800 cursor-pointer" aria-label="Tutup menu">
@@ -79,7 +79,7 @@ export function Header() {
                 onClick={close}
                 aria-current={isActive(href) ? 'page' : undefined}
                 className={cn(
-                  'block py-3 font-display text-2xl font-bold border-b border-warm-200',
+                  'block py-3 active:bg-warm-100 font-display text-2xl font-bold border-b border-warm-200',
                   isActive(href) ? 'text-primary' : 'text-warm-800'
                 )}
               >

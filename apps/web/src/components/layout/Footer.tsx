@@ -7,7 +7,7 @@ const LEGAL_LINKS = [
   { href: '/syarat-ketentuan', label: 'Syarat & Ketentuan' },
 ]
 
-const link = 'inline-block py-1.5 hover:text-white underline-offset-4 hover:underline'
+const link = 'inline-block py-2.5 hover:text-white underline-offset-4 hover:underline'
 
 export function Footer() {
   return (
@@ -28,13 +28,14 @@ export function Footer() {
             {NAV_LINKS.map(({ href, label }) => (
               <li key={href}><Link href={href} className={link}>{label}</Link></li>
             ))}
+            <li><Link href="/catering" className={link}>Catering</Link></li>
             <li><a href={RESTAURANT.social.instagram} target="_blank" rel="noopener noreferrer" className={link}>Instagram</a></li>
             <li><a href={RESTAURANT.social.tiktok} target="_blank" rel="noopener noreferrer" className={link}>TikTok</a></li>
           </ul>
         </nav>
       </div>
       <div className="border-t border-warm-700">
-        <div className="container-wide py-5 pr-24 flex flex-wrap items-center justify-between gap-3 text-sm text-warm-300">
+        <div className="container-wide py-5 flex flex-wrap items-center justify-between gap-3 text-sm text-warm-300">
           <p>© {new Date().getFullYear()} PawonLoka</p>
           <div className="flex gap-5">
             {LEGAL_LINKS.map(({ href, label }) => (
