@@ -57,10 +57,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/favicon.svg`, type: 'image/svg+xml' },
-      { url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/favicon.png`, type: 'image/png', sizes: '32x32' },
+      { url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/favicon-32.png`, type: 'image/png', sizes: '32x32' },
+      { url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/favicon.png`, type: 'image/png', sizes: '512x512' },
     ],
-    apple: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/favicon.png`,
+    apple: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/apple-touch-icon.png`,
   },
   manifest: '/pawonloka-website/site.webmanifest',
 }

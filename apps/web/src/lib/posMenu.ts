@@ -13,6 +13,9 @@ const LABELS: Record<string, string> = {
   'Gen-Z Specials': 'Gen-Z Special',
 }
 
+// Sold at the till, but not something to browse on the website
+const HIDDEN = ['es batu', 'take away box']
+
 type Raw = {
   categories: { id: number; name: string; sort: number; visible: boolean | null }[]
   products: { sku: string; name: string; price: number; desc: string | null; image_url: string | null; cat: string; available: boolean | null }[]
@@ -32,7 +35,7 @@ export async function fetchPosMenu(): Promise<PosMenu> {
   if (!res.ok) throw new Error(`POS menu request failed: ${res.status}`)
   const data: Raw = await res.json()
 
-  const available = data.products.filter((p) => p.available !== false)
+  const available = data.products.filter((p) => p.available !== false && !HIDDEN.includes(p.name.trim().toLowerCase()))
   const toItem = (p: Raw['products'][number]): PosItem => ({
     id: p.sku,
     name: p.name,
