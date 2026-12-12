@@ -1,15 +1,26 @@
 'use client'
 
-import { useBusinessHours } from '@/hooks/useBusinessHours'
+import { useBusinessHours, type BusinessHour } from '@/hooks/useBusinessHours'
+
+function groupHours(hours: BusinessHour[]) {
+  const groups: { first: string; last: string; time: string }[] = []
+  for (const { day, open, close, isOpen } of hours) {
+    const time = isOpen ? `${open} – ${close}` : 'Tutup'
+    const previous = groups[groups.length - 1]
+    if (previous?.time === time) previous.last = day
+    else groups.push({ first: day, last: day, time })
+  }
+  return groups
+}
 
 export function HoursList({ className }: { className?: string }) {
   const hours = useBusinessHours()
   return (
     <dl className={className}>
-      {hours.map(({ day, open, close, isOpen }) => (
-        <div key={day} className="flex justify-between gap-4 py-1">
-          <dt>{day}</dt>
-          <dd className="tabular-nums">{isOpen ? `${open} – ${close}` : 'Tutup'}</dd>
+      {groupHours(hours).map(({ first, last, time }) => (
+        <div key={first} className="flex justify-between gap-4 py-1">
+          <dt>{first === last ? first : `${first} – ${last}`}</dt>
+          <dd className="tabular-nums">{time}</dd>
         </div>
       ))}
     </dl>

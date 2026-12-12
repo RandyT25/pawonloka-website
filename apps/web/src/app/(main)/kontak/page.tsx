@@ -5,42 +5,39 @@ import { RESTAURANT, SITE_URL, WHATSAPP_ORDER_URL } from '@/lib/constants'
 import { HoursList } from '@/components/ui/HoursList'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { MapEmbed } from '@/components/ui/MapEmbed'
-import { createClient } from '@/lib/supabase/client'
 
 // text-base keeps iPhone Safari from zooming in on focus
 const field = 'w-full min-h-11 px-4 py-2.5 rounded-md bg-white border-2 border-warm-500 text-base text-warm-900 placeholder:text-warm-500'
 const labelClass = 'block font-bold text-warm-800 mb-1.5'
 
+const SUBJECTS = ['Pemesanan / Reservasi', 'Catering / Event', 'Masukan & Saran', 'Kerjasama Bisnis', 'Lainnya']
+const errorClass = 'mt-1.5 font-bold text-destructive'
+
 export default function KontakPage() {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' })
-  const [status, setStatus] = useState<'idle' | 'invalid' | 'submitting' | 'success' | 'error'>('idle')
+  const [name, setName] = useState('')
+  const [subject, setSubject] = useState('')
+  const [message, setMessage] = useState('')
+  const [errors, setErrors] = useState<{ name?: string; message?: string }>({})
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!form.name.trim() || !form.message.trim()) {
-      setStatus('invalid')
+    const next = {
+      name: name.trim() ? undefined : 'Isi nama Anda.',
+      message: message.trim() ? undefined : 'Tulis pesan Anda.',
+    }
+    setErrors(next)
+    const firstInvalid = next.name ? 'name' : next.message ? 'message' : null
+    if (firstInvalid) {
+      document.getElementById(firstInvalid)?.focus()
       return
     }
-    setStatus('submitting')
-    const { error } = await createClient()
-      .from('contact_submissions')
-      .insert({
-        name: form.name.trim(),
-        email: form.email.trim() || null,
-        phone: form.phone.trim() || null,
-        subject: form.subject || null,
-        message: form.message.trim(),
-      })
-    if (error) {
-      setStatus('error')
-      return
-    }
-    setStatus('success')
-    setForm({ name: '', email: '', phone: '', subject: '', message: '' })
+    const text = [
+      `Halo PawonLoka! Saya ${name.trim()}.`,
+      subject && `Subjek: ${subject}`,
+      message.trim(),
+    ].filter(Boolean).join('\n\n')
+    window.open(`${RESTAURANT.whatsappUrl}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
   }
-
-  const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
-    setForm((f) => ({ ...f, [key]: e.target.value }))
 
   return (
     <div className="container-wide pt-28 md:pt-32 pb-20 text-warm-800">
@@ -62,61 +59,36 @@ export default function KontakPage() {
           </a>
           <h2 className="text-xl font-bold mb-2">Jam buka</h2>
           <HoursList className="max-w-sm mb-8" />
-          <MapEmbed className="w-full h-64 rounded-md" />
+          <MapEmbed className="w-full h-48 sm:h-64 rounded-md" />
         </div>
 
-        <div>
-          {status === 'success' ? (
-            <div role="status">
-              <h2 className="font-display font-bold text-display-sm mb-3">Pesan terkirim</h2>
-              <p className="mb-6">Terima kasih. Kami akan membalas secepatnya.</p>
-              <button onClick={() => setStatus('idle')} className="btn btn-outline">Kirim pesan lain</button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-              <h2 className="font-display font-bold text-display-sm">Kirim pesan</h2>
-              <div>
-                <label htmlFor="name" className={labelClass}>Nama (wajib)</label>
-                <input id="name" type="text" required autoComplete="name" value={form.name} onChange={set('name')} className={field} />
-              </div>
-              <div>
-                <label htmlFor="phone" className={labelClass}>Nomor WhatsApp</label>
-                <input id="phone" type="tel" autoComplete="tel" value={form.phone} onChange={set('phone')} className={field} placeholder="08xx-xxxx-xxxx" />
-              </div>
-              <div>
-                <label htmlFor="email" className={labelClass}>Email</label>
-                <input id="email" type="email" autoComplete="email" value={form.email} onChange={set('email')} className={field} />
-              </div>
-              <div>
-                <label htmlFor="subject" className={labelClass}>Subjek</label>
-                <select id="subject" value={form.subject} onChange={set('subject')} className={field}>
-                  <option value="">Pilih subjek</option>
-                  <option value="pemesanan">Pemesanan / Reservasi</option>
-                  <option value="catering">Catering / Event</option>
-                  <option value="feedback">Masukan & Saran</option>
-                  <option value="kerjasama">Kerjasama Bisnis</option>
-                  <option value="lainnya">Lainnya</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="message" className={labelClass}>Pesan (wajib)</label>
-                <textarea id="message" required rows={5} value={form.message} onChange={set('message')} className={field} />
-              </div>
-
-              {(status === 'invalid' || status === 'error') && (
-                <p role="alert" className="font-bold text-destructive">
-                  {status === 'invalid'
-                    ? 'Isi nama dan pesan terlebih dahulu.'
-                    : 'Pesan gagal terkirim. Coba lagi, atau hubungi kami lewat WhatsApp.'}
-                </p>
-              )}
-
-              <button type="submit" disabled={status === 'submitting'} className="btn btn-primary w-full disabled:opacity-70">
-                {status === 'submitting' ? 'Mengirim…' : 'Kirim pesan'}
-              </button>
-            </form>
-          )}
-        </div>
+        <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+          <h2 className="font-display font-bold text-display-sm">Tulis pesan</h2>
+          <div>
+            <label htmlFor="name" className={labelClass}>Nama (wajib)</label>
+            <input id="name" type="text" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)}
+              aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-error' : undefined} className={field} />
+            {errors.name && <p id="name-error" className={errorClass}>{errors.name}</p>}
+          </div>
+          <div>
+            <label htmlFor="subject" className={labelClass}>Subjek</label>
+            <select id="subject" value={subject} onChange={(e) => setSubject(e.target.value)} className={field}>
+              <option value="">Pilih subjek</option>
+              {SUBJECTS.map((option) => <option key={option}>{option}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="message" className={labelClass}>Pesan (wajib)</label>
+            <textarea id="message" required rows={5} value={message} onChange={(e) => setMessage(e.target.value)}
+              aria-invalid={!!errors.message} aria-describedby={errors.message ? 'message-error' : undefined} className={field} />
+            {errors.message && <p id="message-error" className={errorClass}>{errors.message}</p>}
+          </div>
+          <button type="submit" className="btn btn-primary w-full">
+            <WhatsAppIcon />
+            Lanjut ke WhatsApp
+          </button>
+          <p className="text-warm-600">WhatsApp akan terbuka dengan pesan Anda. Tekan kirim di sana.</p>
+        </form>
       </div>
     </div>
   )
