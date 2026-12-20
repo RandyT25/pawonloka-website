@@ -35,6 +35,13 @@ export function Header() {
   return (
     <>
       <nav className="wrap top" aria-label="Navigasi utama">
+        {/* Beranda already shows the big logo, so the bar carries it on the other pages only */}
+        {!isActive('/') && (
+          <Link href="/" className="brand">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/logo.png`} alt="PawonLoka, ke Beranda" width={79} height={56} />
+          </Link>
+        )}
         <div className="menu">{links(false)}</div>
       </nav>
       <nav className="dock" aria-label="Navigasi">{links(true)}</nav>

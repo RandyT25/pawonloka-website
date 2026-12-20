@@ -120,6 +120,9 @@ header.wrap{padding-top:16px}
 /* tablets: one menu column so dish names do not wrap */
 @media(min-width:761px) and (max-width:960px){.menugrid .cat .list{grid-template-columns:1fr}}
 
+/* logo at the left of the computer bar, aligned with the page content */
+@media(min-width:761px){nav.top{position:relative;min-height:76px}nav.top .brand{position:absolute;left:max(32px,calc((100% - 1136px)/2));top:50%;translate:0 -50%}nav.top .brand img{display:block;width:auto;height:58px}}
+
 @tailwind utilities;
 
 @layer base {
