@@ -1,5 +1,6 @@
 'use client'
 
+import { Fragment } from 'react'
 import { useBusinessHours, type BusinessHour } from '@/hooks/useBusinessHours'
 
 function groupHours(hours: BusinessHour[]) {
@@ -18,10 +19,10 @@ export function HoursList({ className }: { className?: string }) {
   return (
     <dl className={className}>
       {groupHours(hours).map(({ first, last, time }) => (
-        <div key={first} className="flex justify-between gap-4 py-1">
+        <Fragment key={first}>
           <dt>{first === last ? first : `${first} – ${last}`}</dt>
-          <dd className="tabular-nums">{time}</dd>
-        </div>
+          <dd className="tabular-nums">{time.replace(/:/g, '.')}</dd>
+        </Fragment>
       ))}
     </dl>
   )

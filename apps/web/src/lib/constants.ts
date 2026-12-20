@@ -66,7 +66,6 @@ export function getIsOpenNow(
 export const NAV_LINKS = [
   { href: '/', label: 'Beranda' },
   { href: '/menu', label: 'Menu' },
-  { href: '/galeri', label: 'Galeri' },
   { href: '/tentang', label: 'Tentang' },
   { href: '/kontak', label: 'Kontak' },
 ] as const

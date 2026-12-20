@@ -1,101 +1,46 @@
 'use client'
 
-import { useRef } from 'react'
-import Image from 'next/image'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { NAV_LINKS, RESTAURANT, WHATSAPP_ORDER_URL } from '@/lib/constants'
-import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
+import { NAV_LINKS } from '@/lib/constants'
+
+const ICONS: Record<(typeof NAV_LINKS)[number]['href'], string> = {
+  '/': 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  '/menu': 'M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2 1-3 4-3 9h3',
+  '/tentang': 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z',
+  '/kontak': 'M4 20l1.5-4.500A8 8 0 1 1 8.500 18.500z',
+}
 
 export function Header() {
-  // Native <dialog> gives Escape to close, focus trapping and an inert closed state
-  const menu = useRef<HTMLDialogElement>(null)
   const pathname = usePathname()
   const isActive = (href: string) => pathname.replace(/\/$/, '') === href.replace(/\/$/, '')
-  const close = () => menu.current?.close()
+  const [up, setUp] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setUp(window.scrollY >= 500)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const links = (icons: boolean) =>
+    NAV_LINKS.map(({ href, label }) => (
+      <Link key={href} href={href} className={isActive(href) ? 'on' : undefined} aria-current={isActive(href) ? 'page' : undefined}>
+        {icons && <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[href]} /></svg>}
+        {label}
+      </Link>
+    ))
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-white border-b border-warm-200">
-      <div className="container-wide flex items-center justify-between h-16 md:h-20">
-        <Link href="/" aria-label="PawonLoka, ke beranda">
-          <Image
-            src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/logo.png`}
-            alt="PawonLoka"
-            width={80}
-            height={80}
-            className="h-16 w-16 md:h-20 md:w-20 object-contain scale-125"
-            priority
-          />
-        </Link>
-
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Navigasi utama">
-          {NAV_LINKS.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={isActive(href) ? 'page' : undefined}
-              className={cn(
-                'py-2 border-b-2 font-semibold transition-colors',
-                isActive(href) ? 'border-primary text-primary' : 'border-transparent text-warm-800 hover:text-primary'
-              )}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <a href={WHATSAPP_ORDER_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary px-4 md:px-6">
-            <WhatsAppIcon />
-            Pesan
-          </a>
-          <button
-            onClick={() => menu.current?.showModal()}
-            className="lg:hidden flex items-center justify-center w-12 h-12 rounded-md text-warm-800 cursor-pointer active:bg-warm-100"
-            aria-label="Buka menu"
-          >
-            <Menu className="w-6 h-6" />
-          </button>
-        </div>
-      </div>
-
-      <dialog
-        ref={menu}
-        aria-label="Menu navigasi"
-        onClick={(e) => e.target === e.currentTarget && close()}
-        className="drawer m-0 ml-auto h-dvh max-h-none w-full max-w-xs bg-warm-50 p-0 backdrop:bg-warm-900/60"
-      >
-        <div className="flex flex-col h-full p-5">
-          <button onClick={close} className="self-end flex items-center justify-center w-12 h-12 text-warm-800 cursor-pointer" aria-label="Tutup menu">
-            <X className="w-6 h-6" />
-          </button>
-          <nav className="flex-1" aria-label="Navigasi mobile">
-            {NAV_LINKS.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                onClick={close}
-                aria-current={isActive(href) ? 'page' : undefined}
-                className={cn(
-                  'block py-3 active:bg-warm-100 font-display text-2xl font-bold border-b border-warm-200',
-                  isActive(href) ? 'text-primary' : 'text-warm-800'
-                )}
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
-          <a href={WHATSAPP_ORDER_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary mb-3">
-            <WhatsAppIcon />
-            Pesan via WhatsApp
-          </a>
-          <a href={`tel:${RESTAURANT.phoneE164}`} className="btn btn-outline">
-            {RESTAURANT.phone}
-          </a>
-        </div>
-      </dialog>
-    </header>
+    <>
+      <nav className="wrap top" aria-label="Navigasi utama">
+        <div className="menu">{links(false)}</div>
+      </nav>
+      <nav className="dock" aria-label="Navigasi">{links(true)}</nav>
+      <button type="button" className="up" hidden={!up} aria-label="Kembali ke atas" onClick={() => window.scrollTo({ top: 0 })}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14l7-7 7 7" /></svg>
+      </button>
+    </>
   )
 }

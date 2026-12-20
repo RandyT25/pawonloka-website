@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function KarirPage() {
   return (
-    <div className="min-h-svh flex items-center justify-center pt-20 pb-20 bg-warm-50">
+    <div className="pt-6 md:pt-14 pb-20 bg-warm-50">
       <div className="container-narrow text-center">
         <h1 className="font-display font-bold text-display-lg text-warm-900 mb-5">
           Halaman Karir
@@ -18,7 +18,7 @@ export default function KarirPage() {
         <p className="text-warm-700 text-lg max-w-md mx-auto mb-8">
           Kami sedang menyiapkan halaman karir yang lengkap. Untuk informasi lowongan saat ini, hubungi kami via WhatsApp.
         </p>
-        <Link href="/kontak" className="btn btn-primary">
+        <Link href="/kontak" className="btn solid">
           Hubungi Kami
         </Link>
       </div>

@@ -2,8 +2,13 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { MenuRow } from '@/components/ui/MenuRow'
 import { fetchPosMenu, type PosItem } from '@/lib/posMenu'
+import { formatPrice } from '@/lib/utils'
+
+const DISHES = ['Ayam Bakar taliwang', 'Sate Ayam', 'Tongseng Kambing', 'Sop Iga Kambing']
+const DRINKS = ['Wedang Uwuh', 'Latte', 'Lemon tea', 'Milo Dinosaur']
+
+const key = (name: string) => name.trim().toLowerCase()
 
 export function FeaturedMenuSection() {
   const [items, setItems] = useState<PosItem[]>([])
@@ -11,21 +16,41 @@ export function FeaturedMenuSection() {
   useEffect(() => {
     // If the POS cannot be reached, show no list rather than outdated prices
     fetchPosMenu()
-      .then((menu) => setItems(menu.bestSellers.slice(0, 6)))
+      .then((menu) => setItems(menu.categories.flatMap((c) => c.items)))
       .catch(() => {})
   }, [])
 
+  const cards = (names: string[]) => (
+    <div className="cards">
+      {names.map((name) => {
+        const item = items.find((i) => key(i.name) === key(name))
+        return item && (
+          <div className="card" key={item.id}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- remote POS photo, static export does not optimise it */}
+            {item.image && <img src={item.image} alt={item.name} loading="lazy" />}
+            <div>
+              <b>{item.name}</b>
+              <span>{formatPrice(item.price)}</span>
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+
   return (
-    <section className="bg-warm-800 text-warm-50 py-16 md:py-24" aria-labelledby="favorites-heading">
-      <div className="container-wide">
-        <h2 id="favorites-heading" className="font-display font-bold text-display-lg mb-8">Favorit di warung kami</h2>
-        <ul className="grid md:grid-cols-2 gap-x-16 gap-y-2">
-          {items.map((item) => <MenuRow key={item.id} item={item} />)}
-        </ul>
-        <Link href="/menu" className="btn mt-10 bg-accent text-accent-foreground hover:bg-accent-light">
-          Lihat menu lengkap
-        </Link>
-      </div>
-    </section>
+    <>
+      <section className="wrap" id="menu">
+        <h2>Yang paling dicari</h2>
+        {cards(DISHES)}
+      </section>
+      <section className="wrap">
+        <h2>Teman ngobrol</h2>
+        {cards(DRINKS)}
+        <div className="all">
+          <Link className="btn solid" href="/menu">Lihat menu lengkap</Link>
+        </div>
+      </section>
+    </>
   )
 }

@@ -12,12 +12,12 @@ const MESSAGE = 'Halo PawonLoka! Saya ingin bertanya tentang catering. Tanggal a
 
 export default function CateringPage() {
   return (
-    <div className="container-wide pt-28 md:pt-40 pb-24 text-warm-800">
+    <div className="container-wide pt-6 md:pt-14 pb-24 text-warm-800">
       <h1 className="font-display font-extrabold text-display-xl mb-5">Catering & Event</h1>
       <p className="text-lg max-w-md mb-8">
         Untuk acara keluarga, arisan, ulang tahun, atau kantor. Kirim tanggal dan jumlah orang, kami bantu pilihkan menunya.
       </p>
-      <a href={`${RESTAURANT.whatsappUrl}?text=${encodeURIComponent(MESSAGE)}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+      <a href={`${RESTAURANT.whatsappUrl}?text=${encodeURIComponent(MESSAGE)}`} target="_blank" rel="noopener noreferrer" className="btn solid gap-2">
         <WhatsAppIcon />
         Tanya catering
       </a>

@@ -4,7 +4,7 @@ import { Footer } from '@/components/layout/Footer'
 export default function MainLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] btn btn-primary">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] btn solid">
         Langsung ke isi
       </a>
       <Header />
