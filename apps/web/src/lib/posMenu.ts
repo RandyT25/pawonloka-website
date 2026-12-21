@@ -1,7 +1,7 @@
 // The POS is the single source for menu items and prices. This calls the same
 // public, read-only function the POS customer ordering page uses.
 
-export type PosItem = { id: string; name: string; price: number; description: string | null; badge_label: string | null; image: string | null }
+export type PosItem = { id: string; name: string; price: number; description: string | null; badge_label: string | null; image: string | null; cardImage: string | null }
 export type PosCategory = { id: number; name: string; label: string; items: PosItem[] }
 export type PosMenu = { categories: PosCategory[]; bestSellers: PosItem[] }
 
@@ -12,6 +12,40 @@ const LABELS: Record<string, string> = {
   Snacks: 'Snack',
   'Gen-Z Specials': 'Gen-Z Special',
 }
+
+// Website-only dish photos in public/menu (<slug>-card.webp 4:3, <slug>-thumb.webp square).
+// They replace the POS photo for these dishes on the website, the POS itself is not touched.
+const LOCAL_PHOTOS: Record<string, string> = {
+  'ayam bakar': 'ayam-bakar',
+  'ayam bakar taliwang': 'ayam-taliwang',
+  'nasi goreng ayam kremes': 'nasi-goreng-ayam-kremes',
+  'sop ayam pontianak': 'sop-ayam-pontianak',
+  'mie goreng ayam': 'mie-goreng',
+  cireng: 'cireng',
+  mendoan: 'mendoan',
+  'siomay ayam mentai': 'siomay-ayam',
+  'pisang semut goreng': 'pisang-semut-goreng',
+  'pisang coklat keju bakar': 'pisang-coklat-keju-bakar',
+  'thai tea': 'thai-tea',
+  matcha: 'matcha',
+  'yuzu lychee': 'yuzu-lychee',
+  'teh tawar': 'teh',
+  'teh manis': 'teh',
+  ronde: 'ronde',
+  'mac & cheese': 'mac-and-cheese',
+  'sop iga kambing': 'sop-iga-kambing',
+  'tongseng kambing': 'tongseng-kambing',
+  'tongseng ayam': 'tongseng-kambing', // looks the same, owner OK
+  'nasi goreng kambing': 'nasi-goreng-kambing',
+  'nasi goreng telor': 'nasi-goreng-telor',
+  'bihun goreng ayam': 'bihun-goreng',
+}
+
+// Dishes shown without a photo on the website (the POS keeps its own photo)
+const NO_PHOTO = ['sate ayam', 'sate kambing', 'ayam kremes', 'kentang goreng homemade', 'latte', 'lemon tea', 'milo dinosaur', 'wedang uwuh']
+
+// POS names are typed freely ("Bihun Goreng ayam", "Mie NYemek ayam"): show every word capitalised on the website
+const titleCase = (s: string) => s.trim().toLowerCase().replace(/(^|\s)(\S)/g, (_, a, b) => a + b.toUpperCase())
 
 // Sold at the till, but not something to browse on the website
 const HIDDEN = ['es batu', 'take away box']
@@ -36,14 +70,20 @@ export async function fetchPosMenu(): Promise<PosMenu> {
   const data: Raw = await res.json()
 
   const available = data.products.filter((p) => p.available !== false && !HIDDEN.includes(p.name.trim().toLowerCase()))
-  const toItem = (p: Raw['products'][number]): PosItem => ({
-    id: p.sku,
-    name: p.name,
-    price: p.price,
-    description: p.desc || null,
-    badge_label: null,
-    image: p.image_url || null,
-  })
+  const toItem = (p: Raw['products'][number]): PosItem => {
+    const name = p.name.trim().toLowerCase()
+    const slug = LOCAL_PHOTOS[name]
+    const own = NO_PHOTO.includes(name) ? null : p.image_url || null
+    return {
+      id: p.sku,
+      name: titleCase(p.name),
+      price: p.price,
+      description: p.desc || null,
+      badge_label: null,
+      image: slug ? `/menu/${slug}-thumb.webp` : own,
+      cardImage: slug ? `/menu/${slug}-card.webp` : own,
+    }
+  }
 
   return {
     categories: data.categories

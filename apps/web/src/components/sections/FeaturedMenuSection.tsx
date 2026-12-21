@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { fetchPosMenu, type PosItem, type PosMenu } from '@/lib/posMenu'
 import { formatPrice } from '@/lib/utils'
 
-const DISHES = ['Ayam Bakar taliwang', 'Sate Ayam', 'Tongseng Kambing', 'Sop Iga Kambing']
+const DISHES = ['Ayam Bakar taliwang', 'Nasi Goreng Ayam Kremes', 'Sop Ayam Pontianak', 'Sop Iga Kambing']
 const DRINKS = ['Wedang Uwuh', 'Latte', 'Lemon tea', 'Milo Dinosaur']
 
 const key = (name: string) => name.trim().toLowerCase()
@@ -27,7 +27,7 @@ export function FeaturedMenuSection({ initialMenu = null }: { initialMenu?: PosM
         return item && (
           <div className="card" key={item.id}>
             {/* eslint-disable-next-line @next/next/no-img-element -- remote POS photo, static export does not optimise it */}
-            {item.image && <img src={item.image} alt={item.name} loading="lazy" />}
+            {(item.cardImage ?? item.image) && <img src={(item.cardImage ?? item.image)!} alt={item.name} loading="lazy" />}
             <div>
               <b>{item.name}</b>
               <span>{formatPrice(item.price)}</span>
