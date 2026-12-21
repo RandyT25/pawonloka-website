@@ -39,7 +39,7 @@ export function Header() {
         {!isActive('/') && (
           <Link href="/" className="brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/logo.png`} alt="PawonLoka, ke Beranda" width={79} height={56} />
+            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/logo-sm.webp`} alt="PawonLoka, ke Beranda" width={79} height={56} />
           </Link>
         )}
         <div className="menu">{links(false)}</div>

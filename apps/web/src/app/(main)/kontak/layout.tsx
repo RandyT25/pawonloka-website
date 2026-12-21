@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import { SITE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Kontak',
-  description: 'Hubungi PawonLoka: WhatsApp, telepon, alamat, dan jam buka.',
-  alternates: { canonical: `${SITE_URL}/kontak` },
+  title: 'Kontak, Lokasi & Jam Buka',
+  description:
+    'Hubungi PawonLoka lewat WhatsApp atau telepon. Temukan alamat di Citra Indah City, Jonggol, peta lokasi, dan jam buka setiap hari.',
+  alternates: { canonical: '/kontak/' },
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

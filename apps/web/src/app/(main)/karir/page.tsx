@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SITE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Karir',
-  description: 'Bergabunglah dengan tim PawonLoka. Lowongan kerja dan peluang karir di restoran keluarga Indonesia terbaik.',
+  title: 'Karir – Gabung Tim PawonLoka',
+  description:
+    'Bergabunglah dengan tim PawonLoka. Lowongan kerja dan peluang karir di warung makan keluarga di Citra Indah City, Jonggol, Kabupaten Bogor.',
+  alternates: { canonical: '/karir/' },
   robots: { index: false },
 }
 

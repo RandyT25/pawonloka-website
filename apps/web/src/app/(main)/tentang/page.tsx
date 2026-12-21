@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SITE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Tentang Kami',
-  description: 'Cerita PawonLoka dan PIKO: akar Indonesia, inspirasi internasional, dan hangatnya rumah di Jonggol.',
-  alternates: { canonical: `${SITE_URL}/tentang` },
+  title: 'Tentang Kami – Cerita PawonLoka dan PIKO',
+  description:
+    'Kenali cerita PawonLoka dan maskot PIKO: akar masakan Indonesia dari Jawa dan Manado, sentuhan Belgia, dan hangatnya suasana rumah di Jonggol.',
+  alternates: { canonical: '/tentang/' },
 }
 
 const piko = (pose: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/piko/${pose}.webp`

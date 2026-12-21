@@ -9,18 +9,6 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  keywords: [
-    'PawonLoka',
-    'warung Jonggol',
-    'restoran Jonggol',
-    'tempat makan Citra Indah City',
-    'kuliner Jonggol',
-    'nasi goreng Jonggol',
-    'warung makan Bogor',
-    'Indonesian restaurant Jonggol',
-    'masakan Indonesia Jonggol',
-    'makan malam Jonggol',
-  ],
   authors: [{ name: 'PawonLoka' }],
   creator: 'PawonLoka',
   publisher: 'PawonLoka',
@@ -55,7 +43,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/favicon-32.png`, type: 'image/png', sizes: '32x32' },
-      { url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/favicon.png`, type: 'image/png', sizes: '512x512' },
+      { url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/favicon-512.png`, type: 'image/png', sizes: '512x512' },
     ],
     apple: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/apple-touch-icon.png`,
   },

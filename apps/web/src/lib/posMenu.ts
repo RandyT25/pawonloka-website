@@ -61,3 +61,13 @@ export async function fetchPosMenu(): Promise<PosMenu> {
     bestSellers: data.best_sellers.flatMap((sku) => available.filter((p) => p.sku === sku).map(toItem)),
   }
 }
+
+// Build-time fetch for static HTML: never fails the build, the browser fetches again as a fallback.
+export async function fetchPosMenuForBuild(): Promise<PosMenu | null> {
+  try {
+    return await fetchPosMenu()
+  } catch (e) {
+    console.warn('[posMenu] build-time menu fetch skipped:', e instanceof Error ? e.message : e)
+    return null
+  }
+}

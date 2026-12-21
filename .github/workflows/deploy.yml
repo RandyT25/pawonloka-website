@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '0 20 * * *' # 03:00 Jakarta, refreshes POS prices in static HTML
 
 permissions:
   contents: read
@@ -42,6 +44,11 @@ jobs:
           NEXT_PUBLIC_POS_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_POS_SUPABASE_URL }}
           NEXT_PUBLIC_POS_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_POS_SUPABASE_ANON_KEY }}
           NEXT_PUBLIC_SITE_URL: https://pawonloka.com
+
+      - name: Nightly run must keep the menu in the HTML
+        # If the POS could not be reached, fail here: the previous (good) deployment stays live.
+        if: github.event_name == 'schedule'
+        run: grep -q "Rp" apps/web/out/menu/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

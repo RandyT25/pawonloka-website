@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { fetchPosMenu, type PosItem } from '@/lib/posMenu'
+import { fetchPosMenu, type PosItem, type PosMenu } from '@/lib/posMenu'
 import { formatPrice } from '@/lib/utils'
 
 const DISHES = ['Ayam Bakar taliwang', 'Sate Ayam', 'Tongseng Kambing', 'Sop Iga Kambing']
@@ -10,8 +10,8 @@ const DRINKS = ['Wedang Uwuh', 'Latte', 'Lemon tea', 'Milo Dinosaur']
 
 const key = (name: string) => name.trim().toLowerCase()
 
-export function FeaturedMenuSection() {
-  const [items, setItems] = useState<PosItem[]>([])
+export function FeaturedMenuSection({ initialMenu = null }: { initialMenu?: PosMenu | null }) {
+  const [items, setItems] = useState<PosItem[]>(initialMenu?.categories.flatMap((c) => c.items) ?? [])
 
   useEffect(() => {
     // If the POS cannot be reached, show no list rather than outdated prices

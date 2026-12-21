@@ -3,9 +3,10 @@ import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { RESTAURANT, SITE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Catering & Event',
-  description: 'Catering PawonLoka untuk acara keluarga, arisan, ulang tahun, dan kantor di sekitar Jonggol.',
-  alternates: { canonical: `${SITE_URL}/catering` },
+  title: 'Catering & Event untuk Acara Keluarga',
+  description:
+    'PawonLoka melayani catering untuk acara keluarga, arisan, ulang tahun, dan kantor di sekitar Jonggol. Hubungi kami lewat WhatsApp untuk pesan dan harga.',
+  alternates: { canonical: '/catering/' },
 }
 
 const MESSAGE = 'Halo PawonLoka! Saya ingin bertanya tentang catering. Tanggal acara: , jumlah orang: '

@@ -2,7 +2,13 @@ import type { Metadata } from 'next'
 import { LegalPage } from '@/components/ui/LegalPage'
 import { RESTAURANT } from '@/lib/constants'
 
-export const metadata: Metadata = { title: 'Kebijakan Privasi' }
+export const metadata: Metadata = {
+  title: 'Kebijakan Privasi',
+  description:
+    'Kebijakan privasi PawonLoka menjelaskan data apa yang kami kumpulkan, cara kami menggunakannya, dan cara menghubungi kami jika ada pertanyaan.',
+  alternates: { canonical: '/kebijakan-privasi/' },
+}
+
 
 export default function Page() {
   return (

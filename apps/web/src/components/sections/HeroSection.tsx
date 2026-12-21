@@ -52,7 +52,7 @@ export function HeroSection() {
           </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element -- static export does not optimise it */}
-        <img className="piko logo" src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/logo.png`} alt="PawonLoka" />
+        <img className="piko logo" src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/logo.webp`} alt="PawonLoka" width={776} height={552} fetchPriority="high" decoding="async" style={{ height: 'auto' }} />
       </div>
       <div className="facts">
         <a href="#mampir">

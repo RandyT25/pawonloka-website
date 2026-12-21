@@ -2,7 +2,13 @@ import type { Metadata } from 'next'
 import { LegalPage } from '@/components/ui/LegalPage'
 import { RESTAURANT } from '@/lib/constants'
 
-export const metadata: Metadata = { title: 'Syarat & Ketentuan' }
+export const metadata: Metadata = {
+  title: 'Syarat & Ketentuan',
+  description:
+    'Syarat dan ketentuan penggunaan situs PawonLoka, termasuk pemesanan, harga, dan tanggung jawab. Mohon dibaca sebelum menggunakan layanan kami.',
+  alternates: { canonical: '/syarat-ketentuan/' },
+}
+
 
 export default function Page() {
   return (
