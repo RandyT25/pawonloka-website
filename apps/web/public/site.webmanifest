@@ -2,13 +2,13 @@
   "name": "PawonLoka",
   "short_name": "PawonLoka",
   "description": "Warung Hangat untuk Keluarga dan Sahabat",
-  "start_url": "/pawonloka-website/",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#FBF8F1",
   "theme_color": "#A8471C",
   "icons": [
     {
-      "src": "/pawonloka-website/favicon.png",
+      "src": "/favicon.png",
       "sizes": "512x512",
       "type": "image/png"
     }

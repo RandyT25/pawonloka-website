@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     ],
     apple: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/apple-touch-icon.png`,
   },
-  manifest: '/pawonloka-website/site.webmanifest',
+  manifest: '/site.webmanifest',
 }
 
 export const viewport: Viewport = {

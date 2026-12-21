@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next'
 
-const BASE_PATH = '/pawonloka-website'
+const BASE_PATH = '' // served from the root of pawonloka.com
 
 const nextConfig: NextConfig = {
   output: 'export',
