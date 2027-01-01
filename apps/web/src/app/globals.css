@@ -296,3 +296,5 @@ header.wrap{padding-top:16px}
     background-size: 24px 24px;
   }
 }
+
+.temps { display: block; font-size: 0.78rem; font-weight: 400; opacity: 0.65; }

@@ -76,7 +76,7 @@ export default function MenuClient({ initialMenu }: { initialMenu: PosMenu | nul
                   <div className="row" key={item.id}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- remote POS photo, static export does not optimise it */}
                     {item.image && <img src={item.image} alt="" loading="lazy" width={56} height={56} />}
-                    <b>{item.name}</b>
+                    <b>{item.name}{item.temps && <small className="temps">{item.temps}</small>}</b>
                     <span>{formatPrice(item.price)}</span>
                   </div>
                 ))}

@@ -1,7 +1,7 @@
 // The POS is the single source for menu items and prices. This calls the same
 // public, read-only function the POS customer ordering page uses.
 
-export type PosItem = { id: string; name: string; price: number; description: string | null; badge_label: string | null; image: string | null; cardImage: string | null }
+export type PosItem = { id: string; name: string; price: number; description: string | null; badge_label: string | null; image: string | null; cardImage: string | null; temps: string | null }
 export type PosCategory = { id: number; name: string; label: string; items: PosItem[] }
 export type PosMenu = { categories: PosCategory[]; bestSellers: PosItem[] }
 
@@ -62,7 +62,8 @@ const HIDDEN_CATS = ['Extra', 'Ice Cream', 'Frozen Food', 'Kerupuk']
 
 type Raw = {
   categories: { id: number; name: string; sort: number; visible: boolean | null }[]
-  products: { sku: string; name: string; price: number; desc: string | null; image_url: string | null; cat: string; available: boolean | null }[]
+  products: { sku: string; name: string; price: number; desc: string | null; image_url: string | null; cat: string; available: boolean | null; linked_modifiers?: string[] | null }[]
+  modifier_groups?: { id: string; options: { name: string }[]; linked_products?: string[] | null }[]
   best_sellers: string[]
 }
 
@@ -80,6 +81,13 @@ export async function fetchPosMenu(): Promise<PosMenu> {
   const data: Raw = await res.json()
 
   const available = data.products.filter((p) => p.available !== false && !HIDDEN_CATS.includes(p.cat) && !HIDDEN.includes(p.name.trim().toLowerCase()))
+  // "Panas / Dingin" comes from the POS options on each drink, same matching as the ordering page
+  const temps = (p: Raw['products'][number]) => {
+    const groups = (data.modifier_groups ?? []).filter((g) =>
+      p.linked_modifiers?.length ? p.linked_modifiers.includes(g.id) : g.linked_products?.includes(p.sku))
+    const names = groups.flatMap((g) => g.options.map((o) => o.name))
+    return ['Panas', 'Dingin'].filter((t) => names.includes(t)).join(' / ') || null
+  }
   const toItem = (p: Raw['products'][number]): PosItem => {
     const name = p.name.trim().toLowerCase()
     const slug = LOCAL_PHOTOS[name]
@@ -90,6 +98,7 @@ export async function fetchPosMenu(): Promise<PosMenu> {
       price: p.price,
       description: p.desc || null,
       badge_label: null,
+      temps: temps(p),
       image: slug ? `/menu/${slug}-thumb.webp` : own,
       cardImage: slug ? `/menu/${slug}-card.webp` : own,
     }
