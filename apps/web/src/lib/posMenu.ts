@@ -57,6 +57,8 @@ const titleCase = (s: string) => s.trim().toLowerCase().replace(/(^|\s)(\S)/g, (
 
 // Sold at the till, but not something to browse on the website
 const HIDDEN = ['es batu', 'take away box']
+// Whole POS categories kept off the website (owner, 1 Jan 2027)
+const HIDDEN_CATS = ['Extra', 'Ice Cream', 'Frozen Food', 'Kerupuk']
 
 type Raw = {
   categories: { id: number; name: string; sort: number; visible: boolean | null }[]
@@ -77,7 +79,7 @@ export async function fetchPosMenu(): Promise<PosMenu> {
   if (!res.ok) throw new Error(`POS menu request failed: ${res.status}`)
   const data: Raw = await res.json()
 
-  const available = data.products.filter((p) => p.available !== false && !HIDDEN.includes(p.name.trim().toLowerCase()))
+  const available = data.products.filter((p) => p.available !== false && !HIDDEN_CATS.includes(p.cat) && !HIDDEN.includes(p.name.trim().toLowerCase()))
   const toItem = (p: Raw['products'][number]): PosItem => {
     const name = p.name.trim().toLowerCase()
     const slug = LOCAL_PHOTOS[name]
