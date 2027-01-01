@@ -43,10 +43,14 @@ const LOCAL_PHOTOS: Record<string, string> = {
   latte: 'latte',
   'milo dinosaur': 'milo-dinosaur',
   'tengkleng rica': 'tengkleng-rica',
+  'ayam kremes': 'ayam-kremes',
+  'mie goreng telor': 'mie-goreng-telor',
+  'sate kambing': 'sate-kambing',
+  'wedang jahe': 'wedang-jahe',
 }
 
 // Dishes shown without a photo on the website (the POS keeps its own photo)
-const NO_PHOTO = ['sate ayam', 'sate kambing', 'ayam kremes', 'kentang goreng homemade', 'lemon tea', 'wedang uwuh']
+const NO_PHOTO = ['sate ayam', 'kentang goreng homemade', 'lemon tea', 'wedang uwuh']
 
 // POS names are typed freely ("Bihun Goreng ayam", "Mie NYemek ayam"): show every word capitalised on the website
 const titleCase = (s: string) => s.trim().toLowerCase().replace(/(^|\s)(\S)/g, (_, a, b) => a + b.toUpperCase())
