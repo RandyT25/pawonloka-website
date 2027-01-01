@@ -6,7 +6,7 @@ import { fetchPosMenu, type PosItem, type PosMenu } from '@/lib/posMenu'
 import { formatPrice } from '@/lib/utils'
 
 const DISHES = ['Ayam Bakar taliwang', 'Nasi Goreng Ayam Kremes', 'Sop Ayam Pontianak', 'Sop Iga Kambing']
-const DRINKS = ['Wedang Uwuh', 'Latte', 'Lemon tea', 'Milo Dinosaur']
+const DRINKS = ['Matcha', 'Milo Dinosaur', 'Latte', 'Thai Tea']
 
 const key = (name: string) => name.trim().toLowerCase()
 
@@ -20,14 +20,15 @@ export function FeaturedMenuSection({ initialMenu = null }: { initialMenu?: PosM
       .catch(() => {})
   }, [])
 
-  const cards = (names: string[]) => (
-    <div className="cards">
+  // tall: drinks use a 4:5 photo (<slug>-tall.webp in public/menu) so the whole glass shows
+  const cards = (names: string[], tall = false) => (
+    <div className={tall ? 'cards tall' : 'cards'}>
       {names.map((name) => {
         const item = items.find((i) => key(i.name) === key(name))
         return item && (
           <div className="card" key={item.id}>
             {/* eslint-disable-next-line @next/next/no-img-element -- remote POS photo, static export does not optimise it */}
-            {(item.cardImage ?? item.image) && <img src={(item.cardImage ?? item.image)!} alt={item.name} loading="lazy" />}
+            {(item.cardImage ?? item.image) && <img src={tall ? (item.cardImage ?? item.image)!.replace('-card.webp', '-tall.webp') : (item.cardImage ?? item.image)!} alt={item.name} loading="lazy" />}
             <div>
               <b>{item.name}</b>
               <span>{formatPrice(item.price)}</span>
@@ -46,7 +47,7 @@ export function FeaturedMenuSection({ initialMenu = null }: { initialMenu?: PosM
       </section>
       <section className="wrap">
         <h2>Teman ngobrol</h2>
-        {cards(DRINKS)}
+        {cards(DRINKS, true)}
         <div className="all">
           <Link className="btn solid" href="/menu">Lihat menu lengkap</Link>
         </div>
