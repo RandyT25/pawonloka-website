@@ -1,7 +1,7 @@
 // The POS is the single source for menu items and prices. This calls the same
 // public, read-only function the POS customer ordering page uses.
 
-export type PosItem = { id: string; name: string; price: number; description: string | null; badge_label: string | null; image: string | null; cardImage: string | null; temps: string | null }
+export type PosItem = { id: string; name: string; price: number; description: string | null; badge_label: string | null; image: string | null; cardImage: string | null; temps: string | null; icedImage: string | null }
 export type PosCategory = { id: number; name: string; label: string; items: PosItem[] }
 export type PosMenu = { categories: PosCategory[]; bestSellers: PosItem[] }
 
@@ -48,6 +48,9 @@ const LOCAL_PHOTOS: Record<string, string> = {
   'sate kambing': 'sate-kambing',
   'wedang jahe': 'wedang-jahe',
 }
+
+// Drinks whose main photo is the hot one, with a second photo of the iced version
+const ICED_PHOTOS: Record<string, string> = { americano: '/menu/americano-iced-thumb.webp' }
 
 // Dishes shown without a photo on the website (the POS keeps its own photo)
 const NO_PHOTO = ['sate ayam', 'kentang goreng homemade', 'lemon tea', 'wedang uwuh']
@@ -99,6 +102,7 @@ export async function fetchPosMenu(): Promise<PosMenu> {
       description: p.desc || null,
       badge_label: null,
       temps: temps(p),
+      icedImage: ICED_PHOTOS[name] ?? null,
       image: slug ? `/menu/${slug}-thumb.webp` : own,
       cardImage: slug ? `/menu/${slug}-card.webp` : own,
     }
