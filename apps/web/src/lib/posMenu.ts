@@ -50,7 +50,10 @@ const LOCAL_PHOTOS: Record<string, string> = {
   'wedang jahe susu': 'wedang-jahe-susu',
   'air mineral': 'air-mineral',
   'air hangat': 'air-hangat',
-  'flavored coffee latte': 'flavored-latte',
+  'flavored coffee latte': 'aren-latte',
+  'caramel latte': 'caramel-latte',
+  'aren latte': 'aren-latte',
+  'butterscotch latte': 'butterscotch-latte',
 }
 
 // Drinks whose main photo is the hot one, with a second photo of the iced version
@@ -58,6 +61,9 @@ const ICED_PHOTOS: Record<string, string> = { americano: '/menu/americano-iced-t
 
 // Dishes shown without a photo on the website (the POS keeps its own photo)
 const NO_PHOTO = ['sate ayam', 'kentang goreng homemade', 'lemon tea', 'wedang uwuh']
+
+// One POS item with a flavour choice, listed on the website as one drink per flavour (owner, 2 Jan 2027)
+const FLAVORS: Record<string, string[]> = { 'flavored coffee latte': ['Caramel', 'Aren', 'Butterscotch'] }
 
 // POS names are typed freely ("Bihun Goreng ayam", "Mie NYemek ayam"): show every word capitalised on the website
 const titleCase = (s: string) => s.trim().toLowerCase().replace(/(^|\s)(\S)/g, (_, a, b) => a + b.toUpperCase())
@@ -96,6 +102,12 @@ export async function fetchPosMenu(): Promise<PosMenu> {
     const names = groups.flatMap((g) => g.options.map((o) => o.name))
     return ['Panas', 'Dingin'].filter((t) => names.includes(t)).join(' / ') || null
   }
+  // Only flavours the POS still offers
+  const split = (p: Raw['products'][number]) => {
+    const offered = (data.modifier_groups ?? []).filter((g) => g.linked_products?.includes(p.sku)).flatMap((g) => g.options.map((o) => o.name))
+    const flavors = (FLAVORS[p.name.trim().toLowerCase()] ?? []).filter((f) => offered.includes(f))
+    return flavors.length ? flavors.map((f) => ({ ...toItem({ ...p, name: `${f} Latte` }), id: `${p.sku}-${f}`, temps: temps(p) })) : [toItem(p)]
+  }
   const toItem = (p: Raw['products'][number]): PosItem => {
     const name = p.name.trim().toLowerCase()
     const slug = LOCAL_PHOTOS[name]
@@ -122,7 +134,7 @@ export async function fetchPosMenu(): Promise<PosMenu> {
         id: c.id,
         name: c.name,
         label: LABELS[c.name] ?? c.name,
-        items: available.filter((p) => p.cat === c.name).map(toItem),
+        items: available.filter((p) => p.cat === c.name).flatMap(split),
       }))
       .filter((c) => c.items.length > 0),
     // Best sellers of the last 30 days, in order
