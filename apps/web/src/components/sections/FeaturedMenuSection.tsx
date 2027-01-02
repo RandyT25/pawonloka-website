@@ -28,7 +28,7 @@ export function FeaturedMenuSection({ initialMenu = null }: { initialMenu?: PosM
         return item && (
           <div className="card" key={item.id}>
             {/* eslint-disable-next-line @next/next/no-img-element -- remote POS photo, static export does not optimise it */}
-            {(item.cardImage ?? item.image) && <img src={tall ? (item.cardImage ?? item.image)!.replace('-card.webp', '-tall.webp') : (item.cardImage ?? item.image)!} alt={item.name} loading="lazy" />}
+            {(item.cardImage ?? item.image) && <img src={tall ? (item.cardImage ?? item.image)!.replace('-hot-card.webp', '-card.webp').replace('-card.webp', '-tall.webp') : (item.cardImage ?? item.image)!} alt={item.name} loading="lazy" />}
             <div>
               <b>{item.name}{item.temps && <small className="temps">{item.temps}</small>}</b>
               <span>{formatPrice(item.price)}</span>

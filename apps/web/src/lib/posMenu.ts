@@ -40,7 +40,7 @@ const LOCAL_PHOTOS: Record<string, string> = {
   'nasi goreng telor': 'nasi-goreng-telor',
   'bihun goreng ayam': 'bihun-goreng',
   americano: 'americano',
-  latte: 'latte',
+  latte: 'latte-hot',
   'milo dinosaur': 'milo-dinosaur',
   'tengkleng rica': 'tengkleng-rica',
   'ayam kremes': 'ayam-kremes',
@@ -59,6 +59,7 @@ const LOCAL_PHOTOS: Record<string, string> = {
 // Drinks whose main photo is the hot one, with a second photo of the iced version
 const ICED_PHOTOS: Record<string, string> = {
   americano: '/menu/americano-iced-thumb.webp',
+  latte: '/menu/latte-thumb.webp',
   'teh tawar': '/menu/teh-thumb.webp',
   'teh manis': '/menu/teh-thumb.webp',
   'caramel latte': '/menu/caramel-latte-thumb.webp',
