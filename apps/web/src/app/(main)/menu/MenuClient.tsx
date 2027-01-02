@@ -9,6 +9,15 @@ export default function MenuClient({ initialMenu }: { initialMenu: PosMenu | nul
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>(initialMenu ? 'ready' : 'loading')
   const [active, setActive] = useState<number | null>(null)
   const row = useRef<HTMLElement>(null)
+  const popup = useRef<HTMLDialogElement>(null)
+  const [photo, setPhoto] = useState({ src: '', alt: '' })
+
+  const photoButton = (thumb: string, src: string, alt: string) => (
+    <button type="button" className="zoom" aria-label={`Lihat foto ${alt}`} onClick={() => { setPhoto({ src, alt }); popup.current?.showModal() }}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- remote POS photo, static export does not optimise it */}
+      <img src={thumb} alt="" loading="lazy" width={56} height={56} />
+    </button>
+  )
 
   useEffect(() => {
     fetchPosMenu()
@@ -74,10 +83,8 @@ export default function MenuClient({ initialMenu }: { initialMenu: PosMenu | nul
               <div className="list">
                 {[...c.items].sort((a, b) => Number(!a.image) - Number(!b.image)).map((item) => (
                   <div className="row" key={item.id}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- remote POS photo, static export does not optimise it */}
-                    {item.image && <img src={item.image} alt="" loading="lazy" width={56} height={56} />}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {item.icedImage && <img src={item.icedImage} alt="" loading="lazy" width={56} height={56} />}
+                    {item.image && photoButton(item.image, item.cardImage ?? item.image, item.name)}
+                    {item.icedImage && photoButton(item.icedImage, item.icedImage.replace('-thumb.webp', '-card.webp'), `${item.name} dingin`)}
                     <b>{item.name}{item.temps && <small className="temps">{item.temps}</small>}</b>
                     <span>{formatPrice(item.price)}</span>
                   </div>
@@ -87,6 +94,14 @@ export default function MenuClient({ initialMenu }: { initialMenu: PosMenu | nul
           ))}
         </div>
       </div>
+
+      {/* Tap anywhere or press Esc to close */}
+      <dialog ref={popup} className="photo" onClick={() => popup.current?.close()} aria-label={photo.alt}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {photo.src && <img src={photo.src} alt={photo.alt} />}
+        <p>{photo.alt}</p>
+        <button type="button">Tutup</button>
+      </dialog>
     </>
   )
 }
