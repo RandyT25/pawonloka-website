@@ -11,6 +11,7 @@ export default function MenuClient({ initialMenu }: { initialMenu: PosMenu | nul
   const row = useRef<HTMLElement>(null)
   const popup = useRef<HTMLDialogElement>(null)
   const [photo, setPhoto] = useState({ src: '', alt: '' })
+  const [loaded, setLoaded] = useState('')
 
   const photoButton = (thumb: string, src: string, alt: string) => (
     <button type="button" className="zoom" aria-label={`Lihat foto ${alt}`} onClick={() => { setPhoto({ src: src.startsWith('/menu/') ? src.replace(/-(card|thumb)\.webp$/, '-full.webp') : src, alt }); popup.current?.showModal() }}>
@@ -98,7 +99,9 @@ export default function MenuClient({ initialMenu }: { initialMenu: PosMenu | nul
       {/* Tap anywhere or press Esc to close */}
       <dialog ref={popup} className="photo" onClick={() => popup.current?.close()} aria-label={photo.alt}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {photo.src && <img src={photo.src} alt={photo.alt} />}
+        {/* key: a new element each time, so the previous dish never shows while this one loads */}
+        {photo.src && <img key={photo.src} src={photo.src} alt={photo.alt} hidden={loaded !== photo.src} onLoad={() => setLoaded(photo.src)} onError={() => setLoaded(photo.src)} />}
+        {loaded !== photo.src && <div className="wait" role="status">Memuat foto…</div>}
         <p>{photo.alt}</p>
         <button type="button">Tutup</button>
       </dialog>
