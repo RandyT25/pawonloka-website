@@ -29,8 +29,8 @@ const LOCAL_PHOTOS: Record<string, string> = {
   'thai tea': 'thai-tea',
   matcha: 'matcha',
   'yuzu lychee': 'yuzu-lychee',
-  'teh tawar': 'teh',
-  'teh manis': 'teh',
+  'teh tawar': 'teh-tawar-hot',
+  'teh manis': 'teh-manis-hot',
   ronde: 'ronde',
   'mac & cheese': 'mac-and-cheese',
   'sop iga kambing': 'sop-iga-kambing',
@@ -50,14 +50,22 @@ const LOCAL_PHOTOS: Record<string, string> = {
   'wedang jahe susu': 'wedang-jahe-susu',
   'air mineral': 'air-mineral',
   'air hangat': 'air-hangat',
-  'flavored coffee latte': 'aren-latte',
-  'caramel latte': 'caramel-latte',
-  'aren latte': 'aren-latte',
-  'butterscotch latte': 'butterscotch-latte',
+  'flavored coffee latte': 'aren-latte-hot',
+  'caramel latte': 'caramel-latte-hot',
+  'aren latte': 'aren-latte-hot',
+  'butterscotch latte': 'butterscotch-latte-hot',
 }
 
 // Drinks whose main photo is the hot one, with a second photo of the iced version
-const ICED_PHOTOS: Record<string, string> = { americano: '/menu/americano-iced-thumb.webp' }
+const ICED_PHOTOS: Record<string, string> = {
+  americano: '/menu/americano-iced-thumb.webp',
+  'teh tawar': '/menu/teh-thumb.webp',
+  'teh manis': '/menu/teh-thumb.webp',
+  'caramel latte': '/menu/caramel-latte-thumb.webp',
+  'aren latte': '/menu/aren-latte-thumb.webp',
+  'butterscotch latte': '/menu/butterscotch-latte-thumb.webp',
+  'flavored coffee latte': '/menu/aren-latte-thumb.webp',
+}
 
 // Dishes shown without a photo on the website (the POS keeps its own photo)
 const NO_PHOTO = ['sate ayam', 'kentang goreng homemade', 'lemon tea', 'wedang uwuh']
