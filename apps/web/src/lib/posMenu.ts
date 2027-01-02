@@ -47,6 +47,10 @@ const LOCAL_PHOTOS: Record<string, string> = {
   'mie goreng telor': 'mie-goreng-telor',
   'sate kambing': 'sate-kambing',
   'wedang jahe': 'wedang-jahe',
+  'wedang jahe susu': 'wedang-jahe-susu',
+  'air mineral': 'air-mineral',
+  'air hangat': 'air-hangat',
+  'flavored coffee latte': 'flavored-latte',
 }
 
 // Drinks whose main photo is the hot one, with a second photo of the iced version
@@ -59,7 +63,8 @@ const NO_PHOTO = ['sate ayam', 'kentang goreng homemade', 'lemon tea', 'wedang u
 const titleCase = (s: string) => s.trim().toLowerCase().replace(/(^|\s)(\S)/g, (_, a, b) => a + b.toUpperCase())
 
 // Sold at the till, but not something to browse on the website
-const HIDDEN = ['es batu', 'take away box']
+// Yuzu Lemon: off the website while the last yuzu syrup is used up, then it leaves the POS (owner, 2 Jan 2027)
+const HIDDEN = ['es batu', 'take away box', 'yuzu lemon']
 // Whole POS categories kept off the website (owner, 1 Jan 2027)
 const HIDDEN_CATS = ['Extra', 'Ice Cream', 'Frozen Food', 'Kerupuk']
 
