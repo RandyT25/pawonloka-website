@@ -13,7 +13,7 @@ export default function MenuClient({ initialMenu }: { initialMenu: PosMenu | nul
   const [photo, setPhoto] = useState({ src: '', alt: '' })
 
   const photoButton = (thumb: string, src: string, alt: string) => (
-    <button type="button" className="zoom" aria-label={`Lihat foto ${alt}`} onClick={() => { setPhoto({ src, alt }); popup.current?.showModal() }}>
+    <button type="button" className="zoom" aria-label={`Lihat foto ${alt}`} onClick={() => { setPhoto({ src: src.startsWith('/menu/') ? src.replace(/-(card|thumb)\.webp$/, '-full.webp') : src, alt }); popup.current?.showModal() }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- remote POS photo, static export does not optimise it */}
       <img src={thumb} alt="" loading="lazy" width={56} height={56} />
     </button>
@@ -84,7 +84,7 @@ export default function MenuClient({ initialMenu }: { initialMenu: PosMenu | nul
                 {[...c.items].sort((a, b) => Number(!a.image) - Number(!b.image)).map((item) => (
                   <div className="row" key={item.id}>
                     {item.image && photoButton(item.image, item.cardImage ?? item.image, item.name)}
-                    {item.icedImage && photoButton(item.icedImage, item.icedImage.replace('-thumb.webp', '-card.webp'), `${item.name} dingin`)}
+                    {item.icedImage && photoButton(item.icedImage, item.icedImage, `${item.name} dingin`)}
                     <b>{item.name}{item.temps && <small className="temps">{item.temps}</small>}</b>
                     <span>{formatPrice(item.price)}</span>
                   </div>
